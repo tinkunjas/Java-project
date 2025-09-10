@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="project.employee.controllers.LoginController">
+    <children>
+        <VBox alignment="CENTER" spacing="10.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+            <Label text="Prijava" style="-fx-font-size: 18px;"/>
+            <TextField fx:id="usernameField" promptText="Korisničko ime"/>
+            <PasswordField fx:id="passwordField" promptText="Lozinka"/>
+            <Button text="Prijavi se" onAction="#onLogin" maxWidth="Infinity"/>
+        </VBox>
+    </children>
+</AnchorPane> 

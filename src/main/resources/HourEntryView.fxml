@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="project.employee.controllers.TimesheetController"
+      spacing="15" alignment="CENTER" style="-fx-background-color: #f0f0f0;">
+    
+    <fx:include source="MenuBar.fxml"/>
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Unos Radnih Sati" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+
+    <VBox spacing="15" style="-fx-background-color: white; -fx-padding: 30; -fx-border-color: #ccc; -fx-border-width: 1; -fx-border-radius: 5;" maxWidth="500">
+        
+        <Label text="Unos Sati za Zaposlenika" style="-fx-font-size: 18; -fx-font-weight: bold;" alignment="CENTER"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Zaposlenik:" style="-fx-font-weight: bold;" minWidth="120"/>
+            <ComboBox fx:id="cmbEmployee" promptText="Odaberite zaposlenika" prefWidth="200"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Datum:" style="-fx-font-weight: bold;" minWidth="120"/>
+            <DatePicker fx:id="dpDate" promptText="Odaberite datum" prefWidth="200"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Broj sati:" style="-fx-font-weight: bold;" minWidth="120"/>
+            <TextField fx:id="txtHours" promptText="Unesite broj sati (0-24)" prefWidth="200"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button text="Unesi sate" onAction="#submitHours" 
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+            <Button text="Osvježi" onAction="#refreshTimesheet" 
+                    style="-fx-background-color: #FF9800; -fx-text-fill: white;"/>
+        </HBox>
+
+        <Label fx:id="lblStatus" text="" style="-fx-font-weight: bold; -fx-text-fill: green;" alignment="CENTER"/>
+    </VBox>
+
+    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #ccc; -fx-border-width: 1; -fx-border-radius: 5;">
+        <Label text="Zadnji Unosi" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+        <TableView fx:id="tblRecentEntries" prefHeight="300" prefWidth="600">
+            <columns>
+                <TableColumn fx:id="colEmployeeName" text="Zaposlenik" prefWidth="150" />
+                <TableColumn fx:id="colEntryDate" text="Datum" prefWidth="120" />
+                <TableColumn fx:id="colHours" text="Sati" prefWidth="80" />
+                <TableColumn fx:id="colWeekNumber" text="Tjedan" prefWidth="80" />
+            </columns>
+        </TableView>
+    </VBox>
+
+    <HBox spacing="20" alignment="CENTER">
+        <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ccc; -fx-border-width: 1;">
+            <Label text="Ukupno sati ovaj tjedan:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblWeeklyHours" text="0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+        </VBox>
+        <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ccc; -fx-border-width: 1;">
+            <Label text="Prekovremeni sati:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblOvertimeHours" text="0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #FF9800;"/>
+        </VBox>
+        <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ccc; -fx-border-width: 1;">
+            <Label text="Procijenjena plaća:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblEstimatedPay" text="0 €" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+        </VBox>
+    </HBox>
+</VBox>

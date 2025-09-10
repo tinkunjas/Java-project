@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="project.employee.controllers.WeeklyReportController"
+      spacing="15" alignment="CENTER" style="-fx-background-color: #f0f0f0;">
+    <fx:include source="MenuBar.fxml"/>
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Tjedni Izvještaj" style="-fx-font-size: 24; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Label text="Odaberite tjedan:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="cmbWeek" promptText="Odaberite tjedan" prefWidth="200"/>
+        <Button fx:id="btnRefreshReport" text="Osvježi" 
+                style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <VBox spacing="10" style="-fx-background-color: white; -fx-padding: 20; -fx-border-color: #ccc; -fx-border-width: 1; -fx-border-radius: 5;">
+        <Label text="Tjedni Pregled" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+        <TableView fx:id="tblWeeklyReport" prefHeight="400" prefWidth="800">
+            <columns>
+                <TableColumn fx:id="colEmployee" text="Zaposlenik" prefWidth="150" />
+                <TableColumn fx:id="colWeek" text="Tjedan" prefWidth="80" />
+                <TableColumn fx:id="colTotalHours" text="Ukupno sati rada" prefWidth="120" />
+                <TableColumn fx:id="colOvertime" text="Prekovremeno" prefWidth="100" />
+                <TableColumn fx:id="colSalary" text="Plaća" prefWidth="100" />
+                <TableColumn fx:id="colTimesheetStatus" text="Status Timesheeta" prefWidth="120" />
+                <TableColumn fx:id="colAction" text="Akcija" prefWidth="100" />
+            </columns>
+        </TableView>
+    </VBox>
+
+    <HBox spacing="20" alignment="CENTER">
+        <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ccc; -fx-border-width: 1;">
+            <Label text="Ukupno zaposlenika:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblTotalEmployees" text="0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #2196F3;"/>
+        </VBox>
+        <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ccc; -fx-border-width: 1;">
+            <Label text="Ukupno sati:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblTotalHours" text="0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #4CAF50;"/>
+        </VBox>
+        <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ccc; -fx-border-width: 1;">
+            <Label text="Ukupno prekovremeno:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblTotalOvertime" text="0" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #FF9800;"/>
+        </VBox>
+        <VBox spacing="5" style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ccc; -fx-border-width: 1;">
+            <Label text="Ukupna plaća:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="lblTotalSalary" text="0 kn" style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #9C27B0;"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="btnSubmitAllTimesheets" text="Predaj Sve Timesheete" 
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+        <Button fx:id="btnBackToMenu" text="Natrag na Menu" 
+                style="-fx-background-color: #607D8B; -fx-text-fill: white;"/>
+        <Button fx:id="btnLogout" text="Logout" 
+                style="-fx-background-color: #F44336; -fx-text-fill: white;"/>
+    </HBox>
+</VBox> 

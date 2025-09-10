@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="project.employee.controllers.EmployeeController">
+    <fx:include source="MenuBar.fxml"/>
+    <HBox spacing="10">
+        <TextField fx:id="searchField" promptText="Pretraži po imenu, prezimenu ili korisničkom imenu"/>
+        <ComboBox fx:id="roleFilter" promptText="Filtriraj po ulozi"/>
+        <Button text="Pretraži" onAction="#onSearch"/>
+        <Button text="Očisti" onAction="#onClear"/>
+    </HBox>
+    <TableView fx:id="employeeTable" prefHeight="300" prefWidth="600">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" />
+            <TableColumn fx:id="colName" text="Ime" />
+            <TableColumn fx:id="colLastName" text="Prezime" />
+            <TableColumn fx:id="colUsername" prefWidth="116.0" text="Korisničko ime" />
+            <TableColumn fx:id="colRole" prefWidth="94.0" text="Uloga" />
+        </columns>
+    </TableView>
+    <HBox alignment="CENTER" spacing="10">
+        <Button onAction="#onAdd" text="Dodaj" />
+        <Button onAction="#onEdit" text="Uredi" />
+        <Button onAction="#onDelete" text="Obriši" />
+    </HBox>
+</VBox>

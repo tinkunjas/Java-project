@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="10" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="project.employee.controllers.ChangeLogController">
+    <fx:include source="MenuBar.fxml" />
+    <VBox spacing="5">
+        <HBox spacing="10">
+            <TextField fx:id="searchField" promptText="Pretraži po entitetu, polju ili vrijednosti"/>
+            <Button text="Pretraži" onAction="#onSearch"/>
+            <Button text="Očisti" onAction="#onClear"/>
+        </HBox>
+        <HBox spacing="10">
+            <Label text="Od datuma:"/>
+            <DatePicker fx:id="fromDate" promptText="Od"/>
+            <Label text="Do datuma:"/>
+            <DatePicker fx:id="toDate" promptText="Do"/>
+            <Button text="Filtriraj po datumu" onAction="#onDateFilter"/>
+        </HBox>
+    </VBox>
+    <TableView fx:id="tblChangeLog" prefHeight="400" prefWidth="1300.0">
+        <columns>
+            <TableColumn fx:id="colEntity" text="Entitet" />
+            <TableColumn fx:id="colField" text="Polje" />
+            <TableColumn fx:id="colOldValue" text="Stara vrijednost" />
+            <TableColumn fx:id="colNewValue" text="Nova vrijednost" />
+            <TableColumn fx:id="colRole" text="Rola" />
+            <TableColumn fx:id="colDateTime" text="Datum i vrijeme" />
+        </columns>
+    </TableView>
+</VBox>
